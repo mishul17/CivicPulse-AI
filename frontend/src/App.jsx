@@ -1,7 +1,25 @@
-
+import { useEffect, useState } from 'react'
 import './App.css'
+import { checkBackendHealth } from './services/api'
+
 
 function App() {
+  const [backendStatus, setBackendStatus] = useState('Checking...')
+
+  useEffect(() => {
+    checkBackendHealth()
+      .then((data) => {
+        setBackendStatus(
+          data.status === 'healthy'
+            ? 'Connected to backend'
+            : 'Backend responded'
+        )
+      })
+      .catch(() => {
+        setBackendStatus('Backend unavailable')
+      })
+  }, [])
+
   return (
     <div className="app">
 
@@ -55,7 +73,7 @@ function App() {
 
           <div className="hero-note">
             <span className="status-dot"></span>
-            Empowering citizens through intelligent technology
+            Backend Status: {backendStatus}
           </div>
         </div>
 
